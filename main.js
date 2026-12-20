@@ -32,7 +32,16 @@
 
   const render = () => {
     const img = state.items[state.index];
+    /* Show the page-size image at once, then swap in the full-size one when it has loaded. */
     view.src = img.currentSrc || img.src;
+    const full = img.dataset.full;
+    if (full) {
+      const hi = new Image();
+      hi.onload = () => {
+        if (state.items[state.index] === img) view.src = full;
+      };
+      hi.src = full;
+    }
     view.alt = img.alt;
     cap.textContent = `${img.alt}  ·  ${state.index + 1} / ${state.items.length}`;
     const multi = state.items.length > 1;
