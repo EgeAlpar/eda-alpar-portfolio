@@ -158,9 +158,12 @@ html:has(dialog[open]) { overflow: hidden; }
   background: var(--soft);
   overflow: hidden;
 }
+.index-grid .thumb { position: relative; }
 .index-grid .thumb img {
-  max-height: 100%;
-  width: auto;
+  position: absolute;
+  inset: 0.75rem;
+  width: calc(100% - 1.5rem);
+  height: calc(100% - 1.5rem);
   object-fit: contain;
   transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
