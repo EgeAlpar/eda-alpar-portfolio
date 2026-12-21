@@ -90,6 +90,13 @@ html:has(dialog[open]) { overflow: hidden; }
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
+.hero-text .hero-id {
+  margin-top: 1.25rem;
+  font-size: clamp(0.75rem, 1.2vw, 0.95rem);
+  letter-spacing: 0.16em;
+  opacity: 0.9;
+}
+.hero-id span { font-weight: 500; }
 .scroll {
   position: absolute;
   right: var(--pad);
